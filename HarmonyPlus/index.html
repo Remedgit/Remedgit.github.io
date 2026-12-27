@@ -441,7 +441,7 @@
             <div style="padding: 20px 16px 12px; display: flex; align-items: center; gap: 10px;">
                 <img src="assets/icon.png" alt="Harmony+" class="nav-icon-img">
                 <span style="font-size: 16px; font-weight: 600;">Harmony+</span>
-                <mdui-chip style="pointer-events: none;">Alpha 0.2</mdui-chip>
+                <mdui-chip style="pointer-events: none;">Alpha 0.2.51</mdui-chip>
             </div>
             <mdui-divider></mdui-divider>
             <mdui-list>
@@ -470,8 +470,8 @@
                             <p class="hero-desc">HarmonyOS 4 系统增强模块</p>
                             <div class="hero-actions">
                                 <mdui-button variant="filled" icon="arrow_forward" onclick="switchView('docs')">快速开始</mdui-button>
-                                <mdui-button variant="tonal" icon="download" onclick="switchView('download')">获取 Alpha 0.2</mdui-button>
-                                <mdui-button variant="outlined" icon="code" onclick="openGithubNotice()">GitHub</mdui-button>
+                                <mdui-button variant="tonal" icon="download" onclick="switchView('download')">获取 Alpha 0.2.51</mdui-button>
+                                <mdui-button variant="outlined" icon="code" href="https://github.com/Remedgit/HarmonyPlus" target="_blank" rel="noopener noreferrer">GitHub</mdui-button>
                             </div>
                         </div>
 
@@ -494,10 +494,6 @@
                             <div class="highlight-value">免费</div>
                             <div class="highlight-label">不需要一分钱即可以个人用途使用</div>
                         </mdui-card>
-                    </div>
-
-                    <div class="disclaimer-box">
-                        <strong>免责声明：</strong>本模块不支持也不提供任何破解 解锁华为付费内容 联网内容的功能 如有需要 请查找其他模块。
                     </div>
                 </div>
             </section>
@@ -560,7 +556,7 @@
                                         <mdui-list-item slot="header" icon="grid_view" description="com.huawei.android.launcher">
                                             桌面
                                             <span slot="end-icon" class="scope-meta">
-                                                <span class="scope-count">3 项</span>
+                                                <span class="scope-count">6 项</span>
                                                 <span class="material-icons scope-arrow">keyboard_arrow_down</span>
                                             </span>
                                         </mdui-list-item>
@@ -627,8 +623,9 @@
                                                         <div class="scope-detail-group">
                                                             <div class="scope-detail-label">卡片布局与动画</div>
                                                             <ul class="scope-detail-list">
-                                                                <li>卡片堆叠</li>
+                                                                <li>卡片堆叠（仅手机端）</li>
                                                                 <li>堆叠紧密程度</li>
+                                                                <li>上滑清除卡片渐进模糊与模糊强度</li>
                                                                 <li>卡片大小</li>
                                                                 <li>滑动缩放幅度</li>
                                                             </ul>
@@ -640,6 +637,50 @@
                                                                 <li>隐藏底部清理按钮</li>
                                                                 <li>隐藏卡片分屏按钮</li>
                                                                 <li>隐藏卡片锁定图标</li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </mdui-collapse-item>
+                                            </mdui-collapse>
+
+                                            <div class="scope-sub-header">桌面与底栏</div>
+                                            <mdui-collapse class="scope-sub-collapse">
+                                                <mdui-list-item icon="bedtime" nonclickable>
+                                                    双击空白熄屏
+                                                </mdui-list-item>
+                                                <mdui-divider></mdui-divider>
+                                                <mdui-collapse-item value="launcher-layouts">
+                                                    <mdui-list-item slot="header" icon="grid_on">
+                                                        更多桌面布局
+                                                        <span slot="end-icon" class="material-icons scope-arrow">keyboard_arrow_down</span>
+                                                    </mdui-list-item>
+                                                    <div class="scope-detail-body">
+                                                        <ul class="scope-detail-list">
+                                                            <li>手机：4×5、4×6、5×5、5×6、4×7、5×7、6×6</li>
+                                                            <li>平板：6×4、6×5、7×5、8×5</li>
+                                                        </ul>
+                                                    </div>
+                                                </mdui-collapse-item>
+                                                <mdui-divider></mdui-divider>
+                                                <mdui-collapse-item value="launcher-dock">
+                                                    <mdui-list-item slot="header" icon="dock">
+                                                        Dock 底栏（仅手机端）
+                                                        <span slot="end-icon" class="material-icons scope-arrow">keyboard_arrow_down</span>
+                                                    </mdui-list-item>
+                                                    <div class="scope-detail-body">
+                                                        <div class="scope-detail-group">
+                                                            <div class="scope-detail-label">显示与数量</div>
+                                                            <ul class="scope-detail-list">
+                                                                <li>隐藏 Dock 底栏</li>
+                                                                <li>解除最多 5 个图标限制（支持 6～10 个并自动等比缩放图标）</li>
+                                                            </ul>
+                                                        </div>
+                                                        <div class="scope-detail-group">
+                                                            <div class="scope-detail-label">悬浮磨砂底栏背景</div>
+                                                            <ul class="scope-detail-list">
+                                                                <li>背景色调：跟随系统、浅色、深色</li>
+                                                                <li>模糊强度、背景透明度、圆角半径</li>
+                                                                <li>左右边距、上下内边距、垂直微调</li>
                                                             </ul>
                                                         </div>
                                                     </div>
@@ -783,6 +824,13 @@
                                                         <span slot="end-icon" class="material-icons scope-arrow">keyboard_arrow_down</span>
                                                     </mdui-list-item>
                                                     <div class="scope-detail-body">
+                                                        <div class="scope-detail-group">
+                                                            <div class="scope-detail-label">通知中心顶栏</div>
+                                                            <ul class="scope-detail-list">
+                                                                <li>顶栏渐变模糊（通知上滑可穿过时间下方并渐进模糊）</li>
+                                                                <li>顶栏模糊强度</li>
+                                                            </ul>
+                                                        </div>
                                                         <div class="scope-detail-group">
                                                             <div class="scope-detail-label">模糊与圆角</div>
                                                             <ul class="scope-detail-list">
@@ -1044,10 +1092,6 @@
 
                         </div>
                     </div>
-
-                    <div class="disclaimer-box">
-                        <strong>免责声明：</strong>本模块不支持也不提供任何破解 解锁华为付费内容 联网内容的功能 如有需要 请查找其他模块。
-                    </div>
                 </div>
             </section>
 
@@ -1058,17 +1102,20 @@
                 <div class="doc-container">
                     <div class="mdui-prose" style="margin-bottom: 28px;">
                         <h1>下载</h1>
-                        <p>项目处于活跃开发阶段，建议仅从官方 GitHub Releases 或 Actions 构建渠道获取安装包。</p>
+                        <p>项目处于活跃开发阶段，建议仅从官方 GitHub Releases 获取安装包。</p>
                     </div>
 
                     <mdui-card variant="outlined" class="doc-card" style="padding: 24px;">
                         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
-                            <h2 style="margin: 0; font-size: 20px; font-weight: 600;">Harmony+ Alpha 0.2 (#3)</h2>
-                            <mdui-button variant="filled" icon="download" onclick="openDownloadDialog()">获取安装包</mdui-button>
+                            <h2 style="margin: 0; font-size: 20px; font-weight: 600;">Harmony+ Alpha 0.2.51 (#4)</h2>
+                            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                <mdui-button variant="filled" icon="download" href="https://github.com/Remedgit/HarmonyPlus/releases" target="_blank" rel="noopener noreferrer">前往 GitHub Releases</mdui-button>
+                                <mdui-button variant="outlined" icon="code" href="https://github.com/Remedgit/HarmonyPlus" target="_blank" rel="noopener noreferrer">源码仓库</mdui-button>
+                            </div>
                         </div>
 
                         <div class="chip-row" style="margin-bottom: 0;">
-                            <mdui-chip>Alpha 0.2 (#3)</mdui-chip>
+                            <mdui-chip>Alpha 0.2.51 (#4)</mdui-chip>
                             <mdui-chip>HarmonyOS 4.2</mdui-chip>
                             <mdui-chip>libxposed API 102</mdui-chip>
                             <mdui-chip>arm64-v8a</mdui-chip>
@@ -1092,23 +1139,27 @@
 
                     <mdui-card variant="outlined" class="doc-card">
                         <mdui-list>
-                            <mdui-list-item icon="memory" nonclickable>
+                            <mdui-list-item icon="memory" href="https://github.com/LSPosed/LSPosed" target="_blank" rel="noopener noreferrer" end-icon="open_in_new">
                                 LSPosed / libxposed
                             </mdui-list-item>
                             <mdui-divider inset></mdui-divider>
-                            <mdui-list-item icon="palette" nonclickable>
+                            <mdui-list-item icon="palette" href="https://github.com/feice11/mochi-compose" target="_blank" rel="noopener noreferrer" end-icon="open_in_new">
                                 Mochi Compose
                             </mdui-list-item>
                             <mdui-divider inset></mdui-divider>
-                            <mdui-list-item icon="auto_awesome" nonclickable>
+                            <mdui-list-item icon="auto_awesome" href="https://github.com/ReChronoRain/HyperCeiler" target="_blank" rel="noopener noreferrer" end-icon="open_in_new">
                                 HyperCeiler
                             </mdui-list-item>
                             <mdui-divider inset></mdui-divider>
-                            <mdui-list-item icon="category" nonclickable>
+                            <mdui-list-item icon="tune" href="https://github.com/fanyantao4110/HuaweiOneKeyOptimizer" target="_blank" rel="noopener noreferrer" end-icon="open_in_new">
+                                HuaweiOneKeyOptimizer
+                            </mdui-list-item>
+                            <mdui-divider inset></mdui-divider>
+                            <mdui-list-item icon="category" href="https://lucide.dev/" target="_blank" rel="noopener noreferrer" end-icon="open_in_new">
                                 Lucide Icons
                             </mdui-list-item>
                             <mdui-divider inset></mdui-divider>
-                            <mdui-list-item icon="widgets" nonclickable>
+                            <mdui-list-item icon="widgets" href="https://www.mdui.org/" target="_blank" rel="noopener noreferrer" end-icon="open_in_new">
                                 MDUI 2
                             </mdui-list-item>
                         </mdui-list>
@@ -1127,27 +1178,12 @@
                 <mdui-divider></mdui-divider>
                 <div class="footer-content">
                     <span class="footer-title">Harmony+ (io.tejat.HarmonyPlus)</span>
-                    <span>Alpha 0.2 · Built with MDUI 2</span>
+                    <span>Alpha 0.2.51 · Built with MDUI 2</span>
                 </div>
             </footer>
 
         </mdui-layout-main>
     </mdui-layout>
-
-    <!-- =========================================================
-         下载说明弹窗
-         ========================================================= -->
-    <mdui-dialog id="downloadDialog" headline="绑定正式下载链接" close-on-overlay-click>
-        <div class="mdui-prose" style="font-size: 14px;">
-            <p>当前为开发阶段占位按钮。推送至 GitHub 后，可在 <code>index.html</code> 中直接替换为：</p>
-            <ul>
-                <li><strong>GitHub Releases</strong>：指向正式版或 Pre-release 的 <code>.apk</code> 直链。</li>
-                <li><strong>GitHub Actions</strong>：指向自动构建产物的 Workflows 页面链接。</li>
-            </ul>
-        </div>
-        <mdui-button slot="action" variant="text" onclick="closeDownloadDialog()">关闭</mdui-button>
-        <mdui-button slot="action" variant="tonal" onclick="closeDownloadDialog(); switchView('docs')">查看安装文档</mdui-button>
-    </mdui-dialog>
 
     <script>
         window.addEventListener('DOMContentLoaded', () => {
@@ -1213,22 +1249,6 @@
 
             mobileDrawer.open = false;
             window.scrollTo({ top: 0, behavior: 'instant' });
-        }
-
-        const downloadDialog = document.getElementById('downloadDialog');
-
-        function openDownloadDialog() {
-            downloadDialog.open = true;
-        }
-
-        function closeDownloadDialog() {
-            downloadDialog.open = false;
-        }
-
-        function openGithubNotice() {
-            if (window.mdui && typeof mdui.snackbar === 'function') {
-                mdui.snackbar({ message: 'GitHub 仓库链接暂未配置，发布后可直接替换' });
-            }
         }
     </script>
 </body>
