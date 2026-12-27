@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="mdui-theme-auto">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harmony+ — 复兴双框架！</title>
+    <link rel="icon" type="image/png" href="assets/icon.png">
+
+    <!-- MDUI 2 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdui@2/mdui.css">
+    <!-- Material Icons & Outlined -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined">
+    <!-- Inter 字体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- MDUI 2 Global JS -->
+    <script src="https://cdn.jsdelivr.net/npm/mdui@2/mdui.global.js"></script>
+
+    <style>
+        :root {
+            --hp-max-width: 1080px;
+            --hp-doc-width: 860px;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+            background-color: rgb(var(--mdui-color-surface));
+            color: rgb(var(--mdui-color-on-surface));
+            -webkit-font-smoothing: antialiased;
+        }
+
+        mdui-layout {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        mdui-top-app-bar {
+            border-bottom: 1px solid rgb(var(--mdui-color-outline-variant));
+            background-color: rgb(var(--mdui-color-surface));
+        }
+
+        .top-bar-inner {
+            width: 100%;
+            max-width: var(--hp-max-width);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: none;
+            border: none;
+            padding: 4px 8px 4px 0;
+            cursor: pointer;
+            color: rgb(var(--mdui-color-on-surface));
+            font-family: inherit;
+        }
+
+        .nav-icon-img {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: block;
+            object-fit: cover;
+        }
+
+        .brand-title {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .desktop-nav {
+            display: none;
+            align-items: center;
+            gap: 4px;
+            margin-left: 16px;
+        }
+
+        .nav-spacer {
+            flex: 1;
+        }
+
+        .mobile-menu-btn {
+            display: inline-flex;
+        }
+
+        mdui-layout-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-container {
+            width: 100%;
+            max-width: var(--hp-max-width);
+            margin: 0 auto;
+            padding: 36px 20px 64px;
+            box-sizing: border-box;
+        }
+
+        .doc-container {
+            width: 100%;
+            max-width: var(--hp-doc-width);
+            margin: 0 auto;
+            padding: 36px 20px 64px;
+            box-sizing: border-box;
+        }
+
+        .spa-view {
+            display: none;
+        }
+
+        .spa-view.active {
+            display: block;
+        }
+
+        /* Hero 区域 */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 36px;
+            align-items: center;
+            padding: 20px 0 48px;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .hero-title {
+            margin: 0;
+            font-size: 40px;
+            line-height: 1.15;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: rgb(var(--mdui-color-primary));
+        }
+
+        .hero-subtitle {
+            margin: 0;
+            font-size: 22px;
+            line-height: 1.35;
+            font-weight: 600;
+            color: rgb(var(--mdui-color-on-surface));
+        }
+
+        .hero-desc {
+            margin: 0;
+            font-size: 15px;
+            line-height: 1.7;
+            color: rgb(var(--mdui-color-on-surface-variant));
+            max-width: 580px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .hero-icon-wrap {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-icon-img {
+            width: 192px;
+            height: 192px;
+            border-radius: 44px;
+            box-shadow: 0 12px 32px rgba(10, 89, 247, 0.22);
+            display: block;
+            object-fit: cover;
+        }
+
+        /* 区块标题 */
+        .section-heading {
+            margin: 0 0 16px;
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: rgb(var(--mdui-color-on-surface));
+        }
+
+        /* 架构亮点 */
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 48px;
+        }
+
+        .highlight-item {
+            padding: 16px 20px;
+            box-sizing: border-box;
+        }
+
+        .highlight-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: rgb(var(--mdui-color-primary));
+            margin-bottom: 4px;
+        }
+
+        .highlight-label {
+            font-size: 13px;
+            line-height: 1.5;
+            color: rgb(var(--mdui-color-on-surface-variant));
+        }
+
+        /* 文档与下载卡片 */
+        .doc-card {
+            display: block;
+            width: 100%;
+            margin-bottom: 24px;
+            box-sizing: border-box;
+        }
+
+        .doc-section {
+            margin-bottom: 36px;
+        }
+
+        /* 分作用域可展开功能列表 */
+        .scope-group-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .scope-group-card {
+            display: block;
+            width: 100%;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .scope-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .scope-count {
+            font-size: 12px;
+            font-weight: 500;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background-color: rgb(var(--mdui-color-surface-container-highest));
+            color: rgb(var(--mdui-color-on-surface-variant));
+            white-space: nowrap;
+        }
+
+        .scope-arrow {
+            color: rgb(var(--mdui-color-on-surface-variant));
+            transition: transform 0.2s ease;
+            font-size: 20px;
+        }
+
+        mdui-collapse-item[active] > mdui-list-item .scope-arrow {
+            transform: rotate(180deg);
+        }
+
+        .scope-body {
+            padding: 4px 12px 12px;
+            background-color: rgb(var(--mdui-color-surface-container-lowest));
+        }
+
+        .scope-sub-header {
+            margin: 10px 8px 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: rgb(var(--mdui-color-primary));
+            letter-spacing: 0.02em;
+        }
+
+        .scope-sub-collapse {
+            display: block;
+            border: 1px solid rgb(var(--mdui-color-outline-variant));
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: rgb(var(--mdui-color-surface));
+        }
+
+        .scope-detail-body {
+            padding: 4px 16px 14px 52px;
+            font-size: 13.5px;
+            line-height: 1.7;
+            color: rgb(var(--mdui-color-on-surface-variant));
+        }
+
+        .scope-detail-group + .scope-detail-group {
+            margin-top: 10px;
+        }
+
+        .scope-detail-label {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: rgb(var(--mdui-color-on-surface));
+            margin-bottom: 2px;
+        }
+
+        .scope-detail-list {
+            margin: 0;
+            padding-left: 18px;
+        }
+
+        .scope-detail-list li + li {
+            margin-top: 2px;
+        }
+
+        .scope-static-list {
+            border: 1px solid rgb(var(--mdui-color-outline-variant));
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: rgb(var(--mdui-color-surface));
+        }
+
+        .chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0 16px;
+        }
+
+        .disclaimer-box {
+            padding: 16px 20px;
+            border-radius: 12px;
+            background-color: rgb(var(--mdui-color-surface-container-low));
+            border: 1px solid rgb(var(--mdui-color-outline-variant));
+            font-size: 14px;
+            line-height: 1.65;
+            color: rgb(var(--mdui-color-on-surface-variant));
+        }
+
+        .site-footer {
+            margin-top: auto;
+            padding: 0 20px 32px;
+            max-width: var(--hp-max-width);
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            box-sizing: border-box;
+        }
+
+        .footer-content {
+            padding-top: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            text-align: center;
+            font-size: 13px;
+            color: rgb(var(--mdui-color-on-surface-variant));
+        }
+
+        .footer-title {
+            font-weight: 600;
+            color: rgb(var(--mdui-color-on-surface));
+        }
+
+        @media (min-width: 768px) {
+            .desktop-nav {
+                display: flex;
+            }
+            .mobile-menu-btn {
+                display: none;
+            }
+            .hero-grid {
+                grid-template-columns: 1.35fr 0.65fr;
+                gap: 48px;
+                padding: 40px 0 60px;
+            }
+            .hero-title {
+                font-size: 50px;
+            }
+            .hero-subtitle {
+                font-size: 24px;
+            }
+            .hero-icon-img {
+                width: 212px;
+                height: 212px;
+                border-radius: 48px;
+            }
+            .highlights-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .footer-content {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <mdui-layout>
+        <!-- =========================================================
+             顶部应用栏
+             ========================================================= -->
+        <mdui-top-app-bar scroll-behavior="elevate">
+            <div class="top-bar-inner">
+                <mdui-button-icon id="drawerToggleBtn" class="mobile-menu-btn" icon="menu" aria-label="打开导航菜单"></mdui-button-icon>
+
+                <button type="button" class="brand-trigger" onclick="switchView('home')" aria-label="返回 Harmony+ 首页">
+                    <img src="assets/icon.png" alt="Harmony+ 图标" class="nav-icon-img">
+                    <mdui-top-app-bar-title class="brand-title">Harmony+</mdui-top-app-bar-title>
+                </button>
+
+                <nav class="desktop-nav" aria-label="主导航">
+                    <mdui-button variant="tonal" data-nav="home" onclick="switchView('home')">首页</mdui-button>
+                    <mdui-button variant="text" data-nav="docs" onclick="switchView('docs')">使用文档</mdui-button>
+                    <mdui-button variant="text" data-nav="download" onclick="switchView('download')">下载</mdui-button>
+                    <mdui-button variant="text" data-nav="credits" onclick="switchView('credits')">致谢</mdui-button>
+                </nav>
+
+                <div class="nav-spacer"></div>
+
+                <mdui-button-icon id="themeToggleBtn" icon="dark_mode" aria-label="切换浅色或深色主题"></mdui-button-icon>
+            </div>
+        </mdui-top-app-bar>
+
+        <!-- =========================================================
+             移动端侧边导航抽屉
+             ========================================================= -->
+        <mdui-navigation-drawer id="mobileDrawer" close-on-overlay-click close-on-esc modal>
+            <div style="padding: 20px 16px 12px; display: flex; align-items: center; gap: 10px;">
+                <img src="assets/icon.png" alt="Harmony+" class="nav-icon-img">
+                <span style="font-size: 16px; font-weight: 600;">Harmony+</span>
+                <mdui-chip style="pointer-events: none;">Alpha 0.2</mdui-chip>
+            </div>
+            <mdui-divider></mdui-divider>
+            <mdui-list>
+                <mdui-list-item rounded active icon="home" data-drawer-nav="home" onclick="switchView('home')">首页</mdui-list-item>
+                <mdui-list-item rounded icon="menu_book" data-drawer-nav="docs" onclick="switchView('docs')">使用文档</mdui-list-item>
+                <mdui-list-item rounded icon="download" data-drawer-nav="download" onclick="switchView('download')">下载</mdui-list-item>
+                <mdui-list-item rounded icon="favorite_border" data-drawer-nav="credits" onclick="switchView('credits')">致谢与声明</mdui-list-item>
+            </mdui-list>
+        </mdui-navigation-drawer>
+
+        <!-- =========================================================
+             主内容视图区
+             ========================================================= -->
+        <mdui-layout-main>
+
+            <!-- =====================================================
+                 视图 1：首页 (Home)
+                 ===================================================== -->
+            <section id="view-home" class="spa-view active">
+                <div class="page-container">
+                    <!-- Hero 双栏区域 -->
+                    <div class="hero-grid">
+                        <div class="hero-content">
+                            <h1 class="hero-title">Harmony+</h1>
+                            <h2 class="hero-subtitle">复兴双框架！</h2>
+                            <p class="hero-desc">HarmonyOS 4 系统增强模块</p>
+                            <div class="hero-actions">
+                                <mdui-button variant="filled" icon="arrow_forward" onclick="switchView('docs')">快速开始</mdui-button>
+                                <mdui-button variant="tonal" icon="download" onclick="switchView('download')">获取 Alpha 0.2</mdui-button>
+                                <mdui-button variant="outlined" icon="code" onclick="openGithubNotice()">GitHub</mdui-button>
+                            </div>
+                        </div>
+
+                        <div class="hero-icon-wrap">
+                            <img src="assets/icon.png" alt="Harmony+ 官方应用图标" class="hero-icon-img">
+                        </div>
+                    </div>
+
+                    <!-- 架构亮点 -->
+                    <div class="highlights-grid">
+                        <mdui-card variant="filled" class="highlight-item">
+                            <div class="highlight-value">集中</div>
+                            <div class="highlight-label">本模块包含了众多优秀模块的功能</div>
+                        </mdui-card>
+                        <mdui-card variant="filled" class="highlight-item">
+                            <div class="highlight-value">开源</div>
+                            <div class="highlight-label">所有代码都在 GitHub 上开源</div>
+                        </mdui-card>
+                        <mdui-card variant="filled" class="highlight-item">
+                            <div class="highlight-value">免费</div>
+                            <div class="highlight-label">不需要一分钱即可以个人用途使用</div>
+                        </mdui-card>
+                    </div>
+
+                    <div class="disclaimer-box">
+                        <strong>免责声明：</strong>本模块不支持也不提供任何破解 解锁华为付费内容 联网内容的功能 如有需要 请查找其他模块。
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================
+                 视图 2：使用文档 (Docs)
+                 ===================================================== -->
+            <section id="view-docs" class="spa-view">
+                <div class="doc-container">
+                    <div class="mdui-prose" style="margin-bottom: 28px;">
+                        <h1>使用文档</h1>
+                        <p>本页面介绍 Harmony+ 的基础运行环境要求。</p>
+                    </div>
+
+                    <!-- 环境要求 -->
+                    <div class="doc-section">
+                        <h2 class="section-heading">环境要求</h2>
+                        <mdui-card variant="outlined" class="doc-card">
+                            <mdui-list>
+                                <mdui-list-item icon="smartphone" nonclickable description="基于 Android 12 (API 31) 的 HarmonyOS 4.2 设备（不支持 HarmonyOS NEXT）">
+                                    HarmonyOS 4.2
+                                </mdui-list-item>
+                                <mdui-divider inset></mdui-divider>
+                                <mdui-list-item icon="admin_panel_settings" nonclickable description="通过 Magisk / KernelSU / APatch 获取 Root 权限">
+                                    Root 权限
+                                </mdui-list-item>
+                                <mdui-divider inset></mdui-divider>
+                                <mdui-list-item icon="extension" nonclickable description="需要支持 libxposed API 101/102 的 LSPosed（推荐 v2.2.3 及以上）">
+                                    LSPosed v2.x
+                                </mdui-list-item>
+                            </mdui-list>
+                        </mdui-card>
+                    </div>
+
+                    <!-- 使用提示 -->
+                    <div class="doc-section">
+                        <h2 class="section-heading">使用提示</h2>
+                        <mdui-card variant="outlined" class="doc-card">
+                            <mdui-list>
+                                <mdui-list-item icon="looks_one" nonclickable>1. Root</mdui-list-item>
+                                <mdui-divider inset></mdui-divider>
+                                <mdui-list-item icon="looks_two" nonclickable>2. 安装 Lsposed</mdui-list-item>
+                                <mdui-divider inset></mdui-divider>
+                                <mdui-list-item icon="looks_3" nonclickable>3. 下载模块</mdui-list-item>
+                                <mdui-divider inset></mdui-divider>
+                                <mdui-list-item icon="looks_4" nonclickable>4. 激活</mdui-list-item>
+                            </mdui-list>
+                        </mdui-card>
+                    </div>
+
+                    <!-- 模块功能列表（按 App 内作用域与功能顺序排列，可逐级展开） -->
+                    <div class="doc-section">
+                        <h2 class="section-heading">模块功能列表</h2>
+                        <div class="scope-group-list">
+
+                            <!-- 1. 桌面 -->
+                            <mdui-card variant="outlined" class="scope-group-card">
+                                <mdui-collapse>
+                                    <mdui-collapse-item value="scope-launcher">
+                                        <mdui-list-item slot="header" icon="grid_view" description="com.huawei.android.launcher">
+                                            桌面
+                                            <span slot="end-icon" class="scope-meta">
+                                                <span class="scope-count">3 项</span>
+                                                <span class="material-icons scope-arrow">keyboard_arrow_down</span>
+                                            </span>
+                                        </mdui-list-item>
+                                        <div class="scope-body">
+                                            <div class="scope-sub-header">动画与视觉</div>
+                                            <mdui-collapse class="scope-sub-collapse">
+                                                <mdui-collapse-item value="launcher-blur">
+                                                    <mdui-list-item slot="header" icon="auto_awesome">
+                                                        实时模糊
+                                                        <span slot="end-icon" class="material-icons scope-arrow">keyboard_arrow_down</span>
+                                                    </mdui-list-item>
+                                                    <div class="scope-detail-body">
+                                                        <div class="scope-detail-group">
+                                                            <div class="scope-detail-label">实时模糊</div>
+                                                            <ul class="scope-detail-list">
+                                                                <li>应用动画模糊</li>
+                                                            </ul>
+                                                        </div>
+                                                        <div class="scope-detail-group">
+                                                            <div class="scope-detail-label">模糊参数</div>
+                                                            <ul class="scope-detail-list">
+                                                                <li>桌面模糊半径</li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </mdui-collapse-item>
+                                                <mdui-divider></mdui-divider>
+                                                <mdui-collapse-item value="launcher-curve">
+                                                    <mdui-list-item slot="header" icon="timeline">
+                                                        动画曲线
+                                                        <span slot="end-icon" class="material-icons scope-arrow">keyboard_arrow_down</span>
+                                                    </mdui-list-item>
+                                                    <div class="scope-detail-body">
+                                                        <div class="scope-detail-group">
+                                                            <div class="scope-detail-label">桌面弹簧曲线</div>
+                                                            <ul class="scope-detail-list">
+                                                                <li>启用自定义桌面动画曲线</li>
+                                                                <li>图标运动、图标缩放、图标跟踪位置、抛物线</li>
+                                                                <li>阻尼与刚度调节</li>
+                                                            </ul>
+                                                        </div>
+                                                        <div class="scope-detail-group">
+                                                            <div class="scope-detail-label">锁屏解锁图标飞入</div>
+                                                            <ul class="scope-detail-list">
+                                                                <li>自定义解锁图标飞入回弹</li>
+                                                                <li>回弹阻尼、飞入刚度、飞入起始缩放</li>
+                                                            </ul>
+                                                        </div>
+                                                        <div class="scope-detail-group">
+                                                            <div class="scope-detail-label">桌面缩放</div>
+                                                            <ul class="scope-detail-list">
+                                                                <li>桌面背景缩放比例</li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </mdui-collapse-item>
+                                                <mdui-divider></mdui-divider>
+                                                <mdui-collapse-item value="launcher-recents">
+                                                    <mdui-list-item slot="header" icon="layers">
+                                                        后台卡片
+                                                        <span slot="end-icon" class="material-icons scope-arrow">keyboard_arrow_down</span>
+                                                    </mdui-list-item>
+                                                    <div class="scope-detail-body">
+                                                        <div class="scope-detail-group">
+                                                            <div class="scope-detail-label">卡片布局与动画</div>
+                                                            <ul class="scope-detail-list">
+                                                                <li>卡片堆叠</li>
+                                                                <li>堆叠紧密程度</li>
+                                                                <li>卡片大小</li>
+                                                                <li>滑动缩放幅度</li>
+                                                            </ul>
+                                                        </div>
+                                                        <div class="scope-detail-group">
+                                                            <div class="scope-detail-label">界面与按钮</div>
+                                                            <ul class="scope-detail-list">
+                                                                <li>显示内存详情</li>
+                                                                <li>隐藏底部清理按钮</li>
+                                                                <li>隐藏卡片分屏按钮</li>
+                                                                <li>隐藏卡片锁定图标</li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </mdui-collapse-item>
+                                            </mdui-collapse>
+                                        </div>
+                                    </mdui-collapse-item>
+                                </mdui-collapse>
+                            </mdui-card>
+
+                            <!-- 2. 系统界面 -->
+                            <mdui-card variant="outlined" class="scope-group-card">
+                                <mdui-collapse>
+                                    <mdui-collapse-item value="scope-systemui">
+                                        <mdui-list-item slot="header" icon="view_compact" description="com.android.systemui">
+                                            系统界面
+                                            <span slot="end-icon" class="scope-meta">
+                                                <span class="scope-count">6 项</span>
+                                                <span class="material-icons scope-arrow">keyboard_arrow_down</span>
+                                            </span>
+                                        </mdui-list-item>
+                                        <div class="scope-body">
+                                            <div class="scope-sub-header">状态栏</div>
+                                            <mdui-collapse class="scope-sub-collapse">
+                                                <mdui-collapse-item value="systemui-clock">
+                                                    <mdui-list-item slot="header" icon="schedule">
+                                                        状态栏时间
+                                                        <span slot="end-icon" class="material-icons scope-arrow">keyboard_arrow_down</span>
+                                                    </mdui-list-item>
+                                                    <div class="scope-detail-body">
+                                                        <div class="scope-detail-group">
+                                                            <div class="scope-detail-label">显示内容</div>
+                                                            <ul class="scope-detail-list">
+                                                                <li>显示秒数</li>
+                                                                <li>显示日期</li>
+                                                                <li>显示星期</li>
+                                                                <li>显示农历</li>
+                                                            </ul>
+                                                        </div>
+                                                        <div class="scope-detail-group">
+                                                            <div class="scope-detail-label">排版</div>
+                                                            <ul class="scope-detail-list">
+                                                                <li>自由排版</li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </mdui-collapse-item>
+                                                <mdui-divider></mdui-divider>
+                                                <mdui-collapse-item value="systemui-icons">
+                                                    <mdui-list-item slot="header" icon="interests">
+                                                        状态栏图标
+                                                        <span slot="end-icon" class="material-icons scope-arrow">keyboard_arrow_down</span>
+                                                    </mdui-list-item>
+                                                    <div class="scope-detail-body">
+                                                        <div class="scope-detail-group">
+                                                            <div class="scope-detail-label">通知图标</div>
+                                                            <ul class="scope-detail-list">
+                                                                <li>最大显示数量</li>
+                                                            </ul>
+                                                        </div>
+                                                        <div class="scope-detail-group">
+                                                            <div class="scope-detail-label">图标样式</div>
+                                                            <ul class="scope-detail-list">
+                                                                <li>导入 ZIP 图标包</li>
+                                                                <li>实心电池数字自适应</li>
+                                                            </ul>
+                                                        </div>
+                                                        <div class="scope-detail-group">
+                                                            <div class="scope-detail-label">隐藏图标</div>
+                                                            <ul class="scope-detail-list">
+                                                                <li>闹钟、蓝牙、护眼模式、免打扰、VPN、NFC、定位、个人热点、静音 / 振动、耳机、无线投屏</li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </mdui-collapse-item>
+                                                <mdui-divider></mdui-divider>
+                                                <mdui-collapse-item value="systemui-live-window">
+                                                    <mdui-list-item slot="header" icon="music_note">
+                                                        实况窗
+                                                        <span slot="end-icon" class="material-icons scope-arrow">keyboard_arrow_down</span>
+                                                    </mdui-list-item>
+                                                    <div class="scope-detail-body">
+                                                        <div class="scope-detail-group">
+                                                            <div class="scope-detail-label">状态栏位置与长度</div>
+                                                            <ul class="scope-detail-list">
+                                                                <li>显示测试实况窗</li>
+                                                                <li>向右偏移</li>
+                                                                <li>实况窗长度</li>
+                                                                <li>重置位置与长度</li>
+                                                            </ul>
+                                                        </div>
+                                                        <div class="scope-detail-group">
+                                                            <div class="scope-detail-label">音乐播放</div>
+                                                            <ul class="scope-detail-list">
+                                                                <li>音乐通知接入实况窗</li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </mdui-collapse-item>
+                                            </mdui-collapse>
+
+                                            <div class="scope-sub-header">控制与通知中心</div>
+                                            <mdui-collapse class="scope-sub-collapse">
+                                                <mdui-collapse-item value="systemui-control-center">
+                                                    <mdui-list-item slot="header" icon="tune">
+                                                        控制中心卡片
+                                                        <span slot="end-icon" class="material-icons scope-arrow">keyboard_arrow_down</span>
+                                                    </mdui-list-item>
+                                                    <div class="scope-detail-body">
+                                                        <div class="scope-detail-group">
+                                                            <div class="scope-detail-label">总开关与动画</div>
+                                                            <ul class="scope-detail-list">
+                                                                <li>启用控制中心卡片自定义</li>
+                                                                <li>卡片展开动画支持连续打断</li>
+                                                            </ul>
+                                                        </div>
+                                                        <div class="scope-detail-group">
+                                                            <div class="scope-detail-label">透明度与圆角</div>
+                                                            <ul class="scope-detail-list">
+                                                                <li>卡片不透明度、模糊半径、圆角半径</li>
+                                                            </ul>
+                                                        </div>
+                                                        <div class="scope-detail-group">
+                                                            <div class="scope-detail-label">整体位置偏移</div>
+                                                            <ul class="scope-detail-list">
+                                                                <li>水平偏移、垂直偏移</li>
+                                                            </ul>
+                                                        </div>
+                                                        <div class="scope-detail-group">
+                                                            <div class="scope-detail-label">卡片颜色</div>
+                                                            <ul class="scope-detail-list">
+                                                                <li>自定义卡片背景颜色</li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </mdui-collapse-item>
+                                                <mdui-divider></mdui-divider>
+                                                <mdui-collapse-item value="systemui-notif-center">
+                                                    <mdui-list-item slot="header" icon="notifications">
+                                                        通知中心卡片
+                                                        <span slot="end-icon" class="material-icons scope-arrow">keyboard_arrow_down</span>
+                                                    </mdui-list-item>
+                                                    <div class="scope-detail-body">
+                                                        <div class="scope-detail-group">
+                                                            <div class="scope-detail-label">模糊与圆角</div>
+                                                            <ul class="scope-detail-list">
+                                                                <li>卡片背景模糊</li>
+                                                                <li>卡片圆角半径</li>
+                                                            </ul>
+                                                        </div>
+                                                        <div class="scope-detail-group">
+                                                            <div class="scope-detail-label">卡片背景颜色</div>
+                                                            <ul class="scope-detail-list">
+                                                                <li>系统默认、从应用图标自动取色、自定义固定颜色</li>
+                                                                <li>背景不透明度</li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </mdui-collapse-item>
+                                            </mdui-collapse>
+
+                                            <div class="scope-sub-header">锁屏与生物识别</div>
+                                            <mdui-collapse class="scope-sub-collapse">
+                                                <mdui-collapse-item value="systemui-fod">
+                                                    <mdui-list-item slot="header" icon="fingerprint">
+                                                        屏幕指纹图标
+                                                        <span slot="end-icon" class="material-icons scope-arrow">keyboard_arrow_down</span>
+                                                    </mdui-list-item>
+                                                    <div class="scope-detail-body">
+                                                        <ul class="scope-detail-list">
+                                                            <li>实时预览</li>
+                                                            <li>自定义屏幕指纹图标</li>
+                                                            <li>字符缩放比例</li>
+                                                        </ul>
+                                                    </div>
+                                                </mdui-collapse-item>
+                                            </mdui-collapse>
+                                        </div>
+                                    </mdui-collapse-item>
+                                </mdui-collapse>
+                            </mdui-card>
+
+                            <!-- 3. 系统框架 -->
+                            <mdui-card variant="outlined" class="scope-group-card">
+                                <mdui-collapse>
+                                    <mdui-collapse-item value="scope-android">
+                                        <mdui-list-item slot="header" icon="memory" description="system">
+                                            系统框架
+                                            <span slot="end-icon" class="scope-meta">
+                                                <span class="scope-count">5 项</span>
+                                                <span class="material-icons scope-arrow">keyboard_arrow_down</span>
+                                            </span>
+                                        </mdui-list-item>
+                                        <div class="scope-body">
+                                            <mdui-collapse class="scope-sub-collapse">
+                                                <mdui-collapse-item value="android-monet">
+                                                    <mdui-list-item slot="header" icon="palette">
+                                                        Material You 动态取色
+                                                        <span slot="end-icon" class="material-icons scope-arrow">keyboard_arrow_down</span>
+                                                    </mdui-list-item>
+                                                    <div class="scope-detail-body">
+                                                        <div class="scope-detail-group">
+                                                            <div class="scope-detail-label">总开关与来源</div>
+                                                            <ul class="scope-detail-list">
+                                                                <li>启用 Monet 动态取色</li>
+                                                                <li>跟随系统壁纸 / 自定义种子色</li>
+                                                            </ul>
+                                                        </div>
+                                                        <div class="scope-detail-group">
+                                                            <div class="scope-detail-label">色板预览与风格</div>
+                                                            <ul class="scope-detail-list">
+                                                                <li>色阶预览</li>
+                                                                <li>取色风格：标准、鲜艳、个性、柔和、黑白</li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </mdui-collapse-item>
+                                                <mdui-divider></mdui-divider>
+                                                <mdui-list-item icon="web_asset" nonclickable>
+                                                    解除小窗数量限制
+                                                </mdui-list-item>
+                                                <mdui-divider></mdui-divider>
+                                                <mdui-list-item icon="verified_user" nonclickable>
+                                                    核心破解
+                                                </mdui-list-item>
+                                                <mdui-divider></mdui-divider>
+                                                <mdui-list-item icon="speed" nonclickable>
+                                                    解除 mpses 安装限制
+                                                </mdui-list-item>
+                                                <mdui-divider></mdui-divider>
+                                                <mdui-list-item icon="screenshot" nonclickable>
+                                                    去除敏感截图限制
+                                                </mdui-list-item>
+                                            </mdui-collapse>
+                                        </div>
+                                    </mdui-collapse-item>
+                                </mdui-collapse>
+                            </mdui-card>
+
+                            <!-- 4. 软件包安装程序 -->
+                            <mdui-card variant="outlined" class="scope-group-card">
+                                <mdui-collapse>
+                                    <mdui-collapse-item value="scope-pkginstaller">
+                                        <mdui-list-item slot="header" icon="inventory_2" description="com.android.packageinstaller">
+                                            软件包安装程序
+                                            <span slot="end-icon" class="scope-meta">
+                                                <span class="scope-count">2 项</span>
+                                                <span class="material-icons scope-arrow">keyboard_arrow_down</span>
+                                            </span>
+                                        </mdui-list-item>
+                                        <div class="scope-body">
+                                            <mdui-collapse class="scope-sub-collapse">
+                                                <mdui-collapse-item value="pkg-clean-install">
+                                                    <mdui-list-item slot="header" icon="verified_user">
+                                                        净化安装流程
+                                                        <span slot="end-icon" class="material-icons scope-arrow">keyboard_arrow_down</span>
+                                                    </mdui-list-item>
+                                                    <div class="scope-detail-body">
+                                                        <ul class="scope-detail-list">
+                                                            <li>去除安全检测</li>
+                                                            <li>屏蔽应用市场推荐页</li>
+                                                            <li>跳过华为账号密码与登录验证</li>
+                                                        </ul>
+                                                    </div>
+                                                </mdui-collapse-item>
+                                                <mdui-divider></mdui-divider>
+                                                <mdui-collapse-item value="pkg-apk-details">
+                                                    <mdui-list-item slot="header" icon="code">
+                                                        显示 APK 详细信息
+                                                        <span slot="end-icon" class="material-icons scope-arrow">keyboard_arrow_down</span>
+                                                    </mdui-list-item>
+                                                    <div class="scope-detail-body">
+                                                        <ul class="scope-detail-list">
+                                                            <li>包名、MinSDK、TargetSDK、版本对比</li>
+                                                        </ul>
+                                                    </div>
+                                                </mdui-collapse-item>
+                                            </mdui-collapse>
+                                        </div>
+                                    </mdui-collapse-item>
+                                </mdui-collapse>
+                            </mdui-card>
+
+                            <!-- 5. 手机管家 -->
+                            <mdui-card variant="outlined" class="scope-group-card">
+                                <mdui-collapse>
+                                    <mdui-collapse-item value="scope-systemmanager">
+                                        <mdui-list-item slot="header" icon="shield" description="com.huawei.systemmanager">
+                                            手机管家
+                                            <span slot="end-icon" class="scope-meta">
+                                                <span class="scope-count">2 项</span>
+                                                <span class="material-icons scope-arrow">keyboard_arrow_down</span>
+                                            </span>
+                                        </mdui-list-item>
+                                        <div class="scope-body">
+                                            <div class="scope-sub-header">管家评分</div>
+                                            <mdui-collapse class="scope-sub-collapse">
+                                                <mdui-collapse-item value="hsm-score">
+                                                    <mdui-list-item slot="header" icon="speed">
+                                                        自定义管家分数
+                                                        <span slot="end-icon" class="material-icons scope-arrow">keyboard_arrow_down</span>
+                                                    </mdui-list-item>
+                                                    <div class="scope-detail-body">
+                                                        <ul class="scope-detail-list">
+                                                            <li>支持输入任意整数</li>
+                                                        </ul>
+                                                    </div>
+                                                </mdui-collapse-item>
+                                            </mdui-collapse>
+
+                                            <div class="scope-sub-header">桌面启动器</div>
+                                            <div class="scope-static-list">
+                                                <mdui-list-item icon="home" nonclickable>
+                                                    解除默认桌面锁定
+                                                </mdui-list-item>
+                                            </div>
+                                        </div>
+                                    </mdui-collapse-item>
+                                </mdui-collapse>
+                            </mdui-card>
+
+                            <!-- 6. 设置 -->
+                            <mdui-card variant="outlined" class="scope-group-card">
+                                <mdui-collapse>
+                                    <mdui-collapse-item value="scope-settings">
+                                        <mdui-list-item slot="header" icon="settings" description="com.android.settings">
+                                            设置
+                                            <span slot="end-icon" class="scope-meta">
+                                                <span class="scope-count">3 项</span>
+                                                <span class="material-icons scope-arrow">keyboard_arrow_down</span>
+                                            </span>
+                                        </mdui-list-item>
+                                        <div class="scope-body">
+                                            <div class="scope-sub-header">关于本机信息</div>
+                                            <mdui-collapse class="scope-sub-collapse">
+                                                <mdui-collapse-item value="settings-about">
+                                                    <mdui-list-item slot="header" icon="smartphone">
+                                                        自定义关于页面信息
+                                                        <span slot="end-icon" class="material-icons scope-arrow">keyboard_arrow_down</span>
+                                                    </mdui-list-item>
+                                                    <div class="scope-detail-body">
+                                                        <ul class="scope-detail-list">
+                                                            <li>处理器</li>
+                                                            <li>型号</li>
+                                                            <li>型号名称</li>
+                                                            <li>HarmonyOS 版本</li>
+                                                            <li>Android 版本号</li>
+                                                        </ul>
+                                                    </div>
+                                                </mdui-collapse-item>
+                                            </mdui-collapse>
+
+                                            <div class="scope-sub-header">Android 版本显示</div>
+                                            <mdui-collapse class="scope-sub-collapse">
+                                                <mdui-collapse-item value="settings-android-version">
+                                                    <mdui-list-item slot="header" icon="android">
+                                                        Android 版本显示
+                                                        <span slot="end-icon" class="material-icons scope-arrow">keyboard_arrow_down</span>
+                                                    </mdui-list-item>
+                                                    <div class="scope-detail-body">
+                                                        <ul class="scope-detail-list">
+                                                            <li>系统默认</li>
+                                                            <li>显示 Android 版本</li>
+                                                            <li>隐藏 Android 版本</li>
+                                                        </ul>
+                                                    </div>
+                                                </mdui-collapse-item>
+                                            </mdui-collapse>
+
+                                            <div class="scope-sub-header">设备名称</div>
+                                            <div class="scope-static-list">
+                                                <mdui-list-item icon="edit" nonclickable>
+                                                    免登录 / 免审核修改设备名称
+                                                </mdui-list-item>
+                                            </div>
+                                        </div>
+                                    </mdui-collapse-item>
+                                </mdui-collapse>
+                            </mdui-card>
+
+                            <!-- 7. 系统更新 -->
+                            <mdui-card variant="outlined" class="scope-group-card">
+                                <mdui-collapse>
+                                    <mdui-collapse-item value="scope-hwouc">
+                                        <mdui-list-item slot="header" icon="system_update" description="com.huawei.android.hwouc">
+                                            系统更新
+                                            <span slot="end-icon" class="scope-meta">
+                                                <span class="scope-count">1 项</span>
+                                                <span class="material-icons scope-arrow">keyboard_arrow_down</span>
+                                            </span>
+                                        </mdui-list-item>
+                                        <div class="scope-body">
+                                            <div class="scope-static-list">
+                                                <mdui-list-item icon="block" nonclickable>
+                                                    阻止检查更新
+                                                </mdui-list-item>
+                                            </div>
+                                        </div>
+                                    </mdui-collapse-item>
+                                </mdui-collapse>
+                            </mdui-card>
+
+                        </div>
+                    </div>
+
+                    <div class="disclaimer-box">
+                        <strong>免责声明：</strong>本模块不支持也不提供任何破解 解锁华为付费内容 联网内容的功能 如有需要 请查找其他模块。
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================
+                 视图 3：下载 (Download)
+                 ===================================================== -->
+            <section id="view-download" class="spa-view">
+                <div class="doc-container">
+                    <div class="mdui-prose" style="margin-bottom: 28px;">
+                        <h1>下载</h1>
+                        <p>项目处于活跃开发阶段，建议仅从官方 GitHub Releases 或 Actions 构建渠道获取安装包。</p>
+                    </div>
+
+                    <mdui-card variant="outlined" class="doc-card" style="padding: 24px;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+                            <h2 style="margin: 0; font-size: 20px; font-weight: 600;">Harmony+ Alpha 0.2 (#3)</h2>
+                            <mdui-button variant="filled" icon="download" onclick="openDownloadDialog()">获取安装包</mdui-button>
+                        </div>
+
+                        <div class="chip-row" style="margin-bottom: 0;">
+                            <mdui-chip>Alpha 0.2 (#3)</mdui-chip>
+                            <mdui-chip>HarmonyOS 4.2</mdui-chip>
+                            <mdui-chip>libxposed API 102</mdui-chip>
+                            <mdui-chip>arm64-v8a</mdui-chip>
+                        </div>
+                    </mdui-card>
+                </div>
+            </section>
+
+            <!-- =====================================================
+                 视图 4：致谢与声明 (Credits)
+                 ===================================================== -->
+            <section id="view-credits" class="spa-view">
+                <div class="doc-container">
+                    <div class="mdui-prose" style="margin-bottom: 28px;">
+                        <div class="chip-row" style="margin: 0 0 12px;">
+                            <mdui-chip>本项目由LLM辅助开发</mdui-chip>
+                        </div>
+                        <h1>致谢与声明</h1>
+                        <p>Harmony+ 的开发与文档站点构建得益于以下优秀的开源项目。</p>
+                    </div>
+
+                    <mdui-card variant="outlined" class="doc-card">
+                        <mdui-list>
+                            <mdui-list-item icon="memory" nonclickable>
+                                LSPosed / libxposed
+                            </mdui-list-item>
+                            <mdui-divider inset></mdui-divider>
+                            <mdui-list-item icon="palette" nonclickable>
+                                Mochi Compose
+                            </mdui-list-item>
+                            <mdui-divider inset></mdui-divider>
+                            <mdui-list-item icon="auto_awesome" nonclickable>
+                                HyperCeiler
+                            </mdui-list-item>
+                            <mdui-divider inset></mdui-divider>
+                            <mdui-list-item icon="category" nonclickable>
+                                Lucide Icons
+                            </mdui-list-item>
+                            <mdui-divider inset></mdui-divider>
+                            <mdui-list-item icon="widgets" nonclickable>
+                                MDUI 2
+                            </mdui-list-item>
+                        </mdui-list>
+                    </mdui-card>
+
+                    <div class="disclaimer-box">
+                        <strong>免责声明：</strong>Harmony+（<code>io.tejat.HarmonyPlus</code>）为独立的第三方开源项目，与华为技术有限公司（Huawei）或 HarmonyOS 官方无任何关联。本模块不支持也不提供任何破解 解锁华为付费内容 联网内容的功能 如有需要 请查找其他模块。使用 Root 权限与 LSPosed 模块修改系统组件存在一定风险，请在操作前做好重要数据备份。
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 页脚
+                 ========================================================= -->
+            <footer class="site-footer">
+                <mdui-divider></mdui-divider>
+                <div class="footer-content">
+                    <span class="footer-title">Harmony+ (io.tejat.HarmonyPlus)</span>
+                    <span>Alpha 0.2 · Built with MDUI 2</span>
+                </div>
+            </footer>
+
+        </mdui-layout-main>
+    </mdui-layout>
+
+    <!-- =========================================================
+         下载说明弹窗
+         ========================================================= -->
+    <mdui-dialog id="downloadDialog" headline="绑定正式下载链接" close-on-overlay-click>
+        <div class="mdui-prose" style="font-size: 14px;">
+            <p>当前为开发阶段占位按钮。推送至 GitHub 后，可在 <code>index.html</code> 中直接替换为：</p>
+            <ul>
+                <li><strong>GitHub Releases</strong>：指向正式版或 Pre-release 的 <code>.apk</code> 直链。</li>
+                <li><strong>GitHub Actions</strong>：指向自动构建产物的 Workflows 页面链接。</li>
+            </ul>
+        </div>
+        <mdui-button slot="action" variant="text" onclick="closeDownloadDialog()">关闭</mdui-button>
+        <mdui-button slot="action" variant="tonal" onclick="closeDownloadDialog(); switchView('docs')">查看安装文档</mdui-button>
+    </mdui-dialog>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.mdui && typeof mdui.setColorScheme === 'function') {
+                mdui.setColorScheme('#0A59F7');
+            }
+            document.querySelectorAll('.scope-sub-collapse').forEach(el => {
+                el.addEventListener('click', event => event.stopPropagation());
+            });
+            initTheme();
+        });
+
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        let currentTheme = 'light';
+
+        function applyTheme(theme) {
+            currentTheme = theme;
+            if (window.mdui && typeof mdui.setTheme === 'function') {
+                mdui.setTheme(theme);
+            }
+            themeToggleBtn.setAttribute('icon', theme === 'dark' ? 'light_mode' : 'dark_mode');
+        }
+
+        function initTheme() {
+            const saved = localStorage.getItem('hp-mdui-theme');
+            if (saved === 'light' || saved === 'dark') {
+                applyTheme(saved);
+            } else {
+                const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                applyTheme(prefersDark ? 'dark' : 'light');
+            }
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            applyTheme(nextTheme);
+            localStorage.setItem('hp-mdui-theme', nextTheme);
+        });
+
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const drawerToggleBtn = document.getElementById('drawerToggleBtn');
+
+        drawerToggleBtn.addEventListener('click', () => {
+            mobileDrawer.open = !mobileDrawer.open;
+        });
+
+        function switchView(viewName) {
+            document.querySelectorAll('.spa-view').forEach(section => {
+                section.classList.toggle('active', section.id === 'view-' + viewName);
+            });
+
+            document.querySelectorAll('.desktop-nav mdui-button').forEach(btn => {
+                btn.setAttribute('variant', btn.dataset.nav === viewName ? 'tonal' : 'text');
+            });
+
+            document.querySelectorAll('#mobileDrawer mdui-list-item').forEach(item => {
+                if (item.dataset.drawerNav === viewName) {
+                    item.setAttribute('active', '');
+                } else {
+                    item.removeAttribute('active');
+                }
+            });
+
+            mobileDrawer.open = false;
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        const downloadDialog = document.getElementById('downloadDialog');
+
+        function openDownloadDialog() {
+            downloadDialog.open = true;
+        }
+
+        function closeDownloadDialog() {
+            downloadDialog.open = false;
+        }
+
+        function openGithubNotice() {
+            if (window.mdui && typeof mdui.snackbar === 'function') {
+                mdui.snackbar({ message: 'GitHub 仓库链接暂未配置，发布后可直接替换' });
+            }
+        }
+    </script>
+</body>
+</html>
