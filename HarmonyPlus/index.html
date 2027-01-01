@@ -441,7 +441,7 @@
             <div style="padding: 20px 16px 12px; display: flex; align-items: center; gap: 10px;">
                 <img src="assets/icon.png" alt="Harmony+" class="nav-icon-img">
                 <span style="font-size: 16px; font-weight: 600;">Harmony+</span>
-                <mdui-chip style="pointer-events: none;">Alpha 0.2.51</mdui-chip>
+                <mdui-chip style="pointer-events: none;">Alpha 0.3</mdui-chip>
             </div>
             <mdui-divider></mdui-divider>
             <mdui-list>
@@ -470,7 +470,7 @@
                             <p class="hero-desc">HarmonyOS 4 系统增强模块</p>
                             <div class="hero-actions">
                                 <mdui-button variant="filled" icon="arrow_forward" onclick="switchView('docs')">快速开始</mdui-button>
-                                <mdui-button variant="tonal" icon="download" onclick="switchView('download')">获取 Alpha 0.2.51</mdui-button>
+                                <mdui-button variant="tonal" icon="download" onclick="switchView('download')">获取 Alpha 0.3</mdui-button>
                                 <mdui-button variant="outlined" icon="code" href="https://github.com/Remedgit/HarmonyPlus" target="_blank" rel="noopener noreferrer">GitHub</mdui-button>
                             </div>
                         </div>
@@ -556,7 +556,7 @@
                                         <mdui-list-item slot="header" icon="grid_view" description="com.huawei.android.launcher">
                                             桌面
                                             <span slot="end-icon" class="scope-meta">
-                                                <span class="scope-count">6 项</span>
+                                                <span class="scope-count">8 项</span>
                                                 <span class="material-icons scope-arrow">keyboard_arrow_down</span>
                                             </span>
                                         </mdui-list-item>
@@ -641,6 +641,10 @@
                                                         </div>
                                                     </div>
                                                 </mdui-collapse-item>
+                                                <mdui-divider></mdui-divider>
+                                                <mdui-list-item icon="style" nonclickable>
+                                                    小艺建议动画优化
+                                                </mdui-list-item>
                                             </mdui-collapse>
 
                                             <div class="scope-sub-header">桌面与底栏</div>
@@ -681,6 +685,30 @@
                                                                 <li>背景色调：跟随系统、浅色、深色</li>
                                                                 <li>模糊强度、背景透明度、圆角半径</li>
                                                                 <li>左右边距、上下内边距、垂直微调</li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </mdui-collapse-item>
+                                                <mdui-divider></mdui-divider>
+                                                <mdui-collapse-item value="launcher-icon-pack">
+                                                    <mdui-list-item slot="header" icon="category">
+                                                        图标包与 Monet 图标
+                                                        <span slot="end-icon" class="material-icons scope-arrow">keyboard_arrow_down</span>
+                                                    </mdui-list-item>
+                                                    <div class="scope-detail-body">
+                                                        <div class="scope-detail-group">
+                                                            <div class="scope-detail-label">Monet 色调图标</div>
+                                                            <ul class="scope-detail-list">
+                                                                <li>跟随壁纸与浅色 / 深色模式实时切换</li>
+                                                                <li>支持动态时钟与日历图标着色</li>
+                                                                <li>自动联动 Lawnicons 图标包</li>
+                                                            </ul>
+                                                        </div>
+                                                        <div class="scope-detail-group">
+                                                            <div class="scope-detail-label">第三方 APK 图标包</div>
+                                                            <ul class="scope-detail-list">
+                                                                <li>自动扫描已安装图标包并应用</li>
+                                                                <li>支持未适配图标底板与遮罩合成</li>
                                                             </ul>
                                                         </div>
                                                     </div>
@@ -877,7 +905,7 @@
                                         <mdui-list-item slot="header" icon="memory" description="system">
                                             系统框架
                                             <span slot="end-icon" class="scope-meta">
-                                                <span class="scope-count">5 项</span>
+                                                <span class="scope-count">6 项</span>
                                                 <span class="material-icons scope-arrow">keyboard_arrow_down</span>
                                             </span>
                                         </mdui-list-item>
@@ -903,6 +931,18 @@
                                                                 <li>取色风格：标准、鲜艳、个性、柔和、黑白</li>
                                                             </ul>
                                                         </div>
+                                                    </div>
+                                                </mdui-collapse-item>
+                                                <mdui-divider></mdui-divider>
+                                                <mdui-collapse-item value="android-power-menu">
+                                                    <mdui-list-item slot="header" icon="power_settings_new">
+                                                        高级重启菜单
+                                                        <span slot="end-icon" class="material-icons scope-arrow">keyboard_arrow_down</span>
+                                                    </mdui-list-item>
+                                                    <div class="scope-detail-body">
+                                                        <ul class="scope-detail-list">
+                                                            <li>重启、软重启、Recovery、eRecovery、Bootloader、Fastbootd</li>
+                                                        </ul>
                                                     </div>
                                                 </mdui-collapse-item>
                                                 <mdui-divider></mdui-divider>
@@ -1031,10 +1071,15 @@
                                                     <div class="scope-detail-body">
                                                         <ul class="scope-detail-list">
                                                             <li>处理器</li>
-                                                            <li>型号</li>
+                                                            <li>型号代码</li>
                                                             <li>型号名称</li>
                                                             <li>HarmonyOS 版本</li>
                                                             <li>Android 版本号</li>
+                                                            <li>SN</li>
+                                                            <li>IMEI</li>
+                                                            <li>MEID</li>
+                                                            <li>内核版本</li>
+                                                            <li>基带版本</li>
                                                         </ul>
                                                     </div>
                                                 </mdui-collapse-item>
@@ -1107,7 +1152,7 @@
 
                     <mdui-card variant="outlined" class="doc-card" style="padding: 24px;">
                         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
-                            <h2 style="margin: 0; font-size: 20px; font-weight: 600;">Harmony+ Alpha 0.2.51 (#4)</h2>
+                            <h2 style="margin: 0; font-size: 20px; font-weight: 600;">Harmony+ Alpha 0.3 (#5)</h2>
                             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                                 <mdui-button variant="filled" icon="download" href="https://github.com/Remedgit/HarmonyPlus/releases" target="_blank" rel="noopener noreferrer">前往 GitHub Releases</mdui-button>
                                 <mdui-button variant="outlined" icon="code" href="https://github.com/Remedgit/HarmonyPlus" target="_blank" rel="noopener noreferrer">源码仓库</mdui-button>
@@ -1115,7 +1160,7 @@
                         </div>
 
                         <div class="chip-row" style="margin-bottom: 0;">
-                            <mdui-chip>Alpha 0.2.51 (#4)</mdui-chip>
+                            <mdui-chip>Alpha 0.3 (#5)</mdui-chip>
                             <mdui-chip>HarmonyOS 4.2</mdui-chip>
                             <mdui-chip>libxposed API 102</mdui-chip>
                             <mdui-chip>arm64-v8a</mdui-chip>
@@ -1155,6 +1200,10 @@
                                 HuaweiOneKeyOptimizer
                             </mdui-list-item>
                             <mdui-divider inset></mdui-divider>
+                            <mdui-list-item icon="brush" href="https://github.com/MrBocchi/Monet-Icon-Generator" target="_blank" rel="noopener noreferrer" end-icon="open_in_new">
+                                Monet-Icon-Generator
+                            </mdui-list-item>
+                            <mdui-divider inset></mdui-divider>
                             <mdui-list-item icon="category" href="https://lucide.dev/" target="_blank" rel="noopener noreferrer" end-icon="open_in_new">
                                 Lucide Icons
                             </mdui-list-item>
@@ -1178,7 +1227,7 @@
                 <mdui-divider></mdui-divider>
                 <div class="footer-content">
                     <span class="footer-title">Harmony+ (io.tejat.HarmonyPlus)</span>
-                    <span>Alpha 0.2.51 · Built with MDUI 2</span>
+                    <span>Alpha 0.3 · Built with MDUI 2</span>
                 </div>
             </footer>
 
